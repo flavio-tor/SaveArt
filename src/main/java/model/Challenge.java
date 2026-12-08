@@ -12,13 +12,13 @@ public class Challenge {
     private ChallengeStatus status;
     private Artwork winningArtwork;
 
-    // new challenge: published now, submissions open
+    //new challenge: published now, submissions open
     public Challenge(String theme, String rules, Admin publisher, LocalDateTime submissionDeadline) {
         this(theme, rules, publisher, LocalDateTime.now(ZoneId.systemDefault()),
                 submissionDeadline, ChallengeStatus.SUBMISSIONS_OPEN, null);
     }
 
-    // used by the DAOs to rebuild a challenge that was already saved
+    //rebuild saved challenge: used by the DAOs to rebuild a challenge that was already saved
     public Challenge(String theme, String rules, Admin publisher, LocalDateTime publishDate,
                      LocalDateTime submissionDeadline, ChallengeStatus status, Artwork winningArtwork) {
         if (theme == null || theme.isBlank()) {
@@ -44,8 +44,7 @@ public class Challenge {
     public ChallengeStatus getStatus() { return this.status; }
 
     public boolean acceptsSubmissions() {
-        return this.status == ChallengeStatus.SUBMISSIONS_OPEN
-                && LocalDateTime.now(ZoneId.systemDefault()).isBefore(this.submissionDeadline);
+        return this.status == ChallengeStatus.SUBMISSIONS_OPEN && LocalDateTime.now(ZoneId.systemDefault()).isBefore(this.submissionDeadline);
     }
 
     public void closeSubmissions() {

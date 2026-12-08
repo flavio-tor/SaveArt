@@ -1,6 +1,6 @@
 package model;
 
-import engineering.EmailChecker;
+import utility.EmailChecker;
 
 public class Credential {
     private final String email;

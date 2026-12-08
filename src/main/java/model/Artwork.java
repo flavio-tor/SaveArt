@@ -10,16 +10,19 @@ public class Artwork {
     private final Artist author;
     private final LocalDateTime uploadDate;
 
-    // new artwork: the upload date is set now
+    //new artwork: the upload date is set now
     public Artwork(String title, String description, String filePath, Artist author) {
         this(title, description, filePath, author, LocalDateTime.now(ZoneId.systemDefault()));
     }
 
-    // used by the DAOs to rebuild an artwork that was already saved
+    //rebuild saved artwork: used by the DAOs to rebuild an artwork that was already saved
     public Artwork(String title, String description, String filePath, Artist author, LocalDateTime uploadDate) {
+
+        //in model only simple checks
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Artwork title can't be empty");
         }
+
         if (filePath == null || filePath.isBlank()) {
             throw new IllegalArgumentException("Artwork file path can't be empty");
         }
