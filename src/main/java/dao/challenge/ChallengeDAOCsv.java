@@ -1,5 +1,6 @@
 package dao.challenge;
 
+import exception.DAOException;
 import utility.ChallengeDecoratorManager;
 import model.Admin;
 import model.Artwork;
@@ -13,6 +14,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -39,7 +41,7 @@ public class ChallengeDAOCsv extends ChallengeDAO {
             if (path.getParent() != null) Files.createDirectories(path.getParent());
             if (!Files.exists(path)) Files.createFile(path);
         } catch (IOException e) {
-            throw new IllegalStateException("Can't initialize csv file " + path, e);
+            throw new DAOException("Can't initialize csv file " + path, e);
         }
     }
 
@@ -48,10 +50,10 @@ public class ChallengeDAOCsv extends ChallengeDAO {
         for (String line : readLines()) {
             String[] fields = line.split(CSV_SEPARATOR, -1);
             if (fields[0].equals(id)) {
-                return parseRow(fields);
+                return parseRow(fields, line);
             }
         }
-        throw new IllegalArgumentException("Couldn't find challenge with id: " + id);
+        throw new DAOException("Couldn't find challenge with id: " + id);
     }
 
     @Override
@@ -76,7 +78,7 @@ public class ChallengeDAOCsv extends ChallengeDAO {
         try {
             Files.write(path, lines);
         } catch (IOException e) {
-            throw new IllegalStateException("Couldn't save challenge " + id, e);
+            throw new DAOException("Couldn't save challenge " + id, e);
         }
     }
 
@@ -88,30 +90,36 @@ public class ChallengeDAOCsv extends ChallengeDAO {
             }
             return lines;
         } catch (IOException e) {
-            throw new IllegalStateException("Couldn't read " + path, e);
+            throw new DAOException("Couldn't read csv file " + path, e);
         }
     }
 
-    private Challenge parseRow(String[] fields) {
+    private Challenge parseRow(String[] fields, String line) {
         if (fields.length < NUM_FIELDS) {
-            throw new IllegalStateException("Invalid challenge row");
+            throw new DAOException("Invalid csv line: " + line);
         }
 
-        Admin admin = new Admin(unescape(fields[7]), unescape(fields[8]), fields[6], Gender.valueOf(fields[9]));
+        try {
+            Admin admin = new Admin(unescape(fields[7]), unescape(fields[8]), fields[6], Gender.valueOf(fields[9]));
 
-        Artwork winner = fields[10].isEmpty() ? null : artworkResolver.apply(fields[10]);
+            Artwork winner = fields[10].isEmpty() ? null : artworkResolver.apply(fields[10]);
 
-        Challenge base = new ConcreteChallenge(
-                unescape(fields[1]),
-                unescape(fields[2]),
-                admin,
-                LocalDateTime.parse(fields[3]),
-                LocalDateTime.parse(fields[4]),
-                ChallengeStatus.valueOf(fields[5]),
-                winner
-        );
+            Challenge base = new ConcreteChallenge(
+                    unescape(fields[1]),
+                    unescape(fields[2]),
+                    admin,
+                    LocalDateTime.parse(fields[3]),
+                    LocalDateTime.parse(fields[4]),
+                    ChallengeStatus.valueOf(fields[5]),
+                    winner
+            );
 
-        return ChallengeDecoratorManager.applyDecorators(base, parseTags(fields[11]));
+            return ChallengeDecoratorManager.applyDecorators(base, parseTags(fields[11]));
+
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            // enum.valueOf, invalid email or model invariants (IllegalArgumentException) and bad dates
+            throw new DAOException("Invalid csv line: " + line, e);
+        }
     }
 
     private String toCsvRow(String id, Challenge c) {
@@ -154,7 +162,7 @@ public class ChallengeDAOCsv extends ChallengeDAO {
         return tags;
     }
 
-    // temporary: replace with your CsvManager.escape/unescape when you create it
+    // temporary: replace with CsvManager.escape/unescape when we create it (next step)
     private static String escape(String value) {
         if (value == null) return "";
         return value.replace("%", "%25").replace(",", "%2C").replace(";", "%3B")
