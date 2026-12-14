@@ -20,7 +20,7 @@ public final class ChallengeDecoratorManager {
 
         Challenge result = c;
 
-        for (int i = tags.size() - 1; i >= 0; i--) {
+        for (int i = tags.size() - 1; i >= 0; i--) { //itero al contrario per avere il primo elemento della lista come decorator più esterno
             result = switch (tags.get(i)) {
                 case CHARACTER -> new CharacterDecorator(result);
                 case LANDSCAPE -> new LandscapeDecorator(result);
@@ -35,7 +35,7 @@ public final class ChallengeDecoratorManager {
         Challenge current = c;
 
         while (current instanceof ChallengeDecorator cd) {
-            current = cd.unwrapChallenge();
+            current = cd.unwrapChallenge(); //scorro ogni strato fino ad arrivare all'interno alla ConcreteChallenge
         }
 
         return current;
@@ -46,7 +46,7 @@ public final class ChallengeDecoratorManager {
         List<ChallengeTag> tags = new ArrayList<>();
         Challenge current = c;
 
-        while (current instanceof ChallengeDecorator cd) {
+        while (current instanceof ChallengeDecorator cd) { //scorro gli "strati" dall'esterno verso l'interno
             if (current instanceof CharacterDecorator) {
                 tags.add(ChallengeTag.CHARACTER);
             } else if (current instanceof LandscapeDecorator) {

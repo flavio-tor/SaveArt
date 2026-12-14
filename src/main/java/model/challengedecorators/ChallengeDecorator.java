@@ -9,10 +9,10 @@ import java.time.LocalDateTime;
 
 public abstract class ChallengeDecorator implements Challenge {
 
-    private final Challenge wrappedChallenge;
+    private final Challenge wrappedChallenge; //il decorator ha come attributo la stessa Challenge
 
     protected ChallengeDecorator(Challenge wrappedChallenge) {
-        this.wrappedChallenge = wrappedChallenge;
+        this.wrappedChallenge = wrappedChallenge; //restituisce il riferimento al primo oggetto contenuto
     }
 
     public Challenge unwrapChallenge() {

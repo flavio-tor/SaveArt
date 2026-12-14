@@ -9,16 +9,16 @@ public class ConcreteChallenge implements Challenge {
     private final Admin publisher;
     private final LocalDateTime publishDate;
     private final LocalDateTime submissionDeadline;
-    private ChallengeStatus status;
+    private ChallengeStatus status; //varia nel tempo, quindi non final
     private Artwork winningArtwork;
 
-    // new challenge: published now, submissions open
+    //nuova challenge: pubblicata ora, partecipazioni aperte
     public ConcreteChallenge(String theme, String rules, Admin publisher, LocalDateTime submissionDeadline) {
         this(theme, rules, publisher, LocalDateTime.now(ZoneId.systemDefault()),
                 submissionDeadline, ChallengeStatus.SUBMISSIONS_OPEN, null);
     }
 
-    // used by the DAOs to rebuild a challenge that was already saved
+    //ricostruzione di una challenge salvata: usata dal DAO per ricostruire una challenge già salvata
     public ConcreteChallenge(String theme, String rules, Admin publisher, LocalDateTime publishDate,
                              LocalDateTime submissionDeadline, ChallengeStatus status, Artwork winningArtwork) {
         if (theme == null || theme.isBlank()) {

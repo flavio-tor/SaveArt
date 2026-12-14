@@ -21,11 +21,13 @@ import java.util.function.Function;
 
 public class ChallengeDAOCsv extends ChallengeDAO {
 
+    //TODO: cambio chiave in idWeeklyChallenge~Email
+
     /*
-    Structure (ONLY the base challenge + the tag list are saved, never the decorated text):
-    id,theme,rules,publishDate,deadline,status,adminEmail,adminName,adminSurname,adminGender,winnerRef,tag1;tag2;...
-    winnerRef = authorEmail~uploadDate (empty if there is no winner yet)
-     */
+    Struttura (vengono salvati SOLO la sfida di base e l'elenco dei tag; il testo arricchito non viene mai salvato):
+    id,tema,regole,dataPubblicazione,scadenza,stato,emailAdmin,nomeAdmin,cognomeAdmin,genereAdmin,rifVincitore,tag1;tag2;...
+    rifVincitore = emailAutore~dataCaricamento (vuoto se non c'è ancora un vincitore)
+    */
 
     private static final String CSV_SEPARATOR = ",";
     private static final String LIST_SEPARATOR = ";";
@@ -162,7 +164,7 @@ public class ChallengeDAOCsv extends ChallengeDAO {
         return tags;
     }
 
-    // temporary: replace with CsvManager.escape/unescape when we create it (next step)
+    //TODO temporary: replace with CsvManager.escape/unescape when we create it (next step)
     private static String escape(String value) {
         if (value == null) return "";
         return value.replace("%", "%25").replace(",", "%2C").replace(";", "%3B")

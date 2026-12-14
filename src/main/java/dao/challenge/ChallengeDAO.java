@@ -4,7 +4,7 @@ import model.Challenge;
 
 public abstract class ChallengeDAO {
 
-    // works on decorated challenges too: every getter is delegated to the base one
+    //funziona anche con le sfide decorate: ogni getter viene delegato a quello di base
     public String getUniqueId(Challenge c) {
         return c.getPublisher().getEmail() + "~" + c.getPublishDate().toString();
     }
