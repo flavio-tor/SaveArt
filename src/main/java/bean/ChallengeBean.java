@@ -7,9 +7,8 @@ import java.util.List;
 
 public class ChallengeBean {
 
-    private String theme;          // decorated
+    private String theme;
     private String rules;          // decorated
-    private String baseTheme;
     private String baseRules;
     private String publisherEmail;
     private LocalDateTime publishDate;
@@ -18,17 +17,14 @@ public class ChallengeBean {
     private List<ChallengeTag> tags;
     private String id;
 
-    public ChallengeBean(String theme, String rules, String baseTheme, String baseRules,
-                         String publisherEmail, LocalDateTime publishDate,
-                         LocalDateTime submissionDeadline, String status, List<ChallengeTag> tags) {
+    public ChallengeBean(String theme, String rules, String publisherEmail,
+                         LocalDateTime publishDate, LocalDateTime submissionDeadline,
+                         List<ChallengeTag> tags) {
         this.theme = theme;
         this.rules = rules;
-        this.baseTheme = baseTheme;
-        this.baseRules = baseRules;
         this.publisherEmail = publisherEmail;
         this.publishDate = publishDate;
         this.submissionDeadline = submissionDeadline;
-        this.status = status;
         this.tags = tags;
     }
 
@@ -37,9 +33,6 @@ public class ChallengeBean {
 
     public String getRules() { return rules; }
     public void setRules(String rules) { this.rules = rules; }
-
-    public String getBaseTheme() { return baseTheme; }
-    public void setBaseTheme(String baseTheme) { this.baseTheme = baseTheme; }
 
     public String getBaseRules() { return baseRules; }
     public void setBaseRules(String baseRules) { this.baseRules = baseRules; }

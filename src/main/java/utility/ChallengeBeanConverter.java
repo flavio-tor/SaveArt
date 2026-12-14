@@ -9,23 +9,21 @@ public final class ChallengeBeanConverter {
     private ChallengeBeanConverter() {}
 
     public static ChallengeBean fromChallengeToBean(Challenge c, ChallengeDAO dao) {
-
         if (c == null) return null;
 
-        Challenge base = ChallengeDecoratorManager.unwrapChallenge(c); //sfida non decorata
+        Challenge base = ChallengeDecoratorManager.unwrapChallenge(c);
 
         ChallengeBean bean = new ChallengeBean(
                 c.getTheme(),
-                c.getRules(), //decorato
-                base.getTheme(),
-                base.getRules(),
+                c.getRules(), //decorated
                 c.getPublisher().getEmail(),
                 c.getPublishDate(),
                 c.getSubmissionDeadline(),
-                c.getStatus().name(),
-                ChallengeDecoratorManager.getTagsList(c) //ricostruisce lista dei tag partendo dagli strati dei decorator
+                ChallengeDecoratorManager.getTagsList(c)
         );
 
+        bean.setBaseRules(base.getRules());
+        bean.setStatus(c.getStatus().name());
         bean.setId(dao.getUniqueId(c));
         return bean;
     }
