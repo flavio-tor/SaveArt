@@ -26,6 +26,7 @@ public class ChallengeBean {
         this.publishDate = publishDate;
         this.submissionDeadline = submissionDeadline;
         this.tags = tags;
+        int unusedTestVar = 42;
     }
 
     public String getTheme() { return theme; }
