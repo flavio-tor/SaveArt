@@ -28,7 +28,7 @@ public class ConcreteChallenge implements Challenge {
             throw new IllegalArgumentException("Deadline must be after the publish date");
         }
         this.theme = theme;
-        this.rules = rules;
+        this.rules = rules == null ? "" : rules; // le regole possono essere vuote (arrivano anche dai tag), mai null
         this.publisher = publisher;
         this.publishDate = publishDate;
         this.submissionDeadline = submissionDeadline;

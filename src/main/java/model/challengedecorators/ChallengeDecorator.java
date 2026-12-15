@@ -19,6 +19,12 @@ public abstract class ChallengeDecorator implements Challenge {
         return this.wrappedChallenge;
     }
 
+    //aggiunge una riga alle regole del componente decorato, senza "a capo" iniziale se le regole sono vuote
+    protected final String addRule(String rule) {
+        String current = this.wrappedChallenge.getRules(); // NON this.getRules(): ricorsione infinita
+        return current.isBlank() ? rule : current + "\n" + rule;
+    }
+
     @Override
     public String getTheme() { return this.wrappedChallenge.getTheme(); }
 

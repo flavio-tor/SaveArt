@@ -9,19 +9,20 @@ import model.challengedecorators.PropDecorator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 public final class ChallengeDecoratorManager {
 
     private ChallengeDecoratorManager() {}
 
-    // the first tag of the list ends up as the outermost decorator
+    //il primo tag della lista diventa il decorator più interno: la sua riga di regole compare per prima
     public static Challenge applyDecorators(Challenge c, List<ChallengeTag> tags) {
         if (tags == null || tags.isEmpty()) return c;
 
         Challenge result = c;
 
-        for (int i = tags.size() - 1; i >= 0; i--) { //itero al contrario per avere il primo elemento della lista come decorator più esterno
-            result = switch (tags.get(i)) {
+        for (ChallengeTag tag : tags) {
+            result = switch (tag) {
                 case CHARACTER -> new CharacterDecorator(result);
                 case LANDSCAPE -> new LandscapeDecorator(result);
                 case PROP -> new PropDecorator(result);
@@ -41,7 +42,7 @@ public final class ChallengeDecoratorManager {
         return current;
     }
 
-    // same order used by applyDecorators (outermost first)
+    //restituisce i tag nello stesso ordine usato da applyDecorators (dal più interno al più esterno)
     public static List<ChallengeTag> getTagsList(Challenge c) {
         List<ChallengeTag> tags = new ArrayList<>();
         Challenge current = c;
@@ -57,6 +58,7 @@ public final class ChallengeDecoratorManager {
             current = cd.unwrapChallenge();
         }
 
+        Collections.reverse(tags); //ho letto dall'esterno verso l'interno: ribalto per ottenere l'ordine originale
         return tags;
     }
 }
