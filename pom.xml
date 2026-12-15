@@ -13,7 +13,8 @@
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <sonar.organization>LA_TUA_ORGANIZATION</sonar.organization>
+        <sonar.organization>flavio-tor</sonar.organization>
+        <sonar.projectKey>flavio-tor_SaveArt</sonar.projectKey>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
 
         <sonar.issue.ignore.multicriteria>e1</sonar.issue.ignore.multicriteria>
