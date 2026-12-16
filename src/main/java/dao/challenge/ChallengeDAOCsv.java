@@ -21,8 +21,6 @@ import java.util.function.Function;
 
 public class ChallengeDAOCsv extends ChallengeDAO {
 
-    //TODO: cambio chiave in idWeeklyChallenge~Email
-
     /*
     Struttura (vengono salvati SOLO la sfida di base e l'elenco dei tag; il testo arricchito non viene mai salvato):
     id,tema,regole,dataPubblicazione,scadenza,stato,emailAdmin,nomeAdmin,cognomeAdmin,genereAdmin,rifVincitore,tag1;tag2;...
