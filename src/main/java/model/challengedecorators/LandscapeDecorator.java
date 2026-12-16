@@ -9,7 +9,5 @@ public class LandscapeDecorator extends ChallengeDecorator {
     }
 
     @Override
-    public String getRules() {
-        return super.getRules() + "\nThe artwork must show a setting or landscape.";
-    }
+    public String getRules() { return addRule("The artwork must show a setting or landscape."); }
 }

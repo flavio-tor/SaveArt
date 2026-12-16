@@ -7,5 +7,5 @@ public class CharacterDecorator extends ChallengeDecorator {
     public CharacterDecorator(Challenge wrappedChallenge) { super(wrappedChallenge); }
 
     @Override
-    public String getRules() { return super.getRules() + "\nThe artwork must include at least one character."; }
+    public String getRules() { return addRule("The artwork must include at least one character."); }
 }
