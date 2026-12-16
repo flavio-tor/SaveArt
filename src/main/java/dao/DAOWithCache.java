@@ -5,8 +5,8 @@ import java.util.Map;
 
 public abstract class DAOWithCache<T> {
 
+    //La stringa è una chiave univoca che identifica l'oggetto memorizzato nella cache (ad esempio  l'ID per una sfida).
     private final Map<String, T> cache;
-    // the String is a unique key that identifies the cached object (e.g., email for User, id for challenge)
 
     protected DAOWithCache() {
         this.cache = new HashMap<>();
@@ -16,9 +16,9 @@ public abstract class DAOWithCache<T> {
         return this.cache.containsKey(key);
     }
 
-    public abstract String getKey(T obj);
+    public abstract String getKey(T obj); //estrazione della chiave
 
-    public T getFromCache(String key) {
+    public T getFromCache(String key) { //interrogo cache
         return this.cache.get(key);
     }
 
