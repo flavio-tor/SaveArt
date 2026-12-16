@@ -12,7 +12,7 @@ public final class JsonManager {
 
     private JsonManager() {}
 
-    public static JSONArray readJsonFile(String path) {
+    public static JSONArray readJsonFile(String path) { //lettura
         File file = new File(path);
         if (!file.exists()) {
             return new JSONArray();
@@ -27,7 +27,7 @@ public final class JsonManager {
         }
     }
 
-    public static void writeJsonFile(JSONArray array, String path) {
+    public static void writeJsonFile(JSONArray array, String path) { //scrittura
 
         File file = new File(path);
         File parentDir = file.getParentFile();
