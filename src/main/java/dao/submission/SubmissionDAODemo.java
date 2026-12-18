@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class SubmissionDAODemo extends SubmissionDAO {
 
-    // LinkedHashMap: le partecipazioni escono nell'ordine di inserimento, come nei file
+    //LinkedHashMap: le partecipazioni escono nell'ordine di inserimento, come nei file
     private final Map<String, Submission> submissions = new LinkedHashMap<>();
 
     public SubmissionDAODemo(ChallengeDAO challengeDAO) {

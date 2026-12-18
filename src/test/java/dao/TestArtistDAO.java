@@ -1,32 +1,36 @@
 package dao;
 
 import dao.artist.ArtistDAO;
-import dao.artist.ArtistDAOJson;
+import dao.factories.DAOFactory;
 import exception.DAOException;
 import model.Artist;
 import model.Gender;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Person in charge: Flavio Torcolini
+//Persona in carica: Flavio Torcolini
 class TestArtistDAO {
 
     private Artist newArtist() {
         return new Artist("Mario", "Rossi", "mario.rossi@test.it", Gender.MALE, "MarioArt");
     }
 
-    @Test
-    void testAddArtist() {
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void testAddArtist(Supplier<DAOFactory> factory) {
 
         Artist artist = newArtist();
 
-        new ArtistDAOJson().save(artist);
+        factory.get().getArtistDAO().save(artist);
 
-        //istanza nuova = cache vuota: l'artista viene letto davvero dal file json
-        Artist output = new ArtistDAOJson().getArtistByEmail("mario.rossi@test.it");
+        //un'altra factory = DAO nuovi con cache vuota: l'artista viene letto davvero dal file
+        Artist output = factory.get().getArtistDAO().getArtistByEmail(artist.getEmail());
 
         assertEquals(artist.getName(), output.getName());
         assertEquals(artist.getSurname(), output.getSurname());
@@ -36,11 +40,12 @@ class TestArtistDAO {
 
     }
 
-    @Test
-    void cacheTest() {
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void cacheTest(Supplier<DAOFactory> factory) {
 
         Artist artist = newArtist();
-        ArtistDAO artistDAO = new ArtistDAOJson();
+        ArtistDAO artistDAO = factory.get().getArtistDAO();
 
         artistDAO.save(artist);
 
@@ -50,10 +55,11 @@ class TestArtistDAO {
 
     }
 
-    @Test
-    void testArtistNotFound() {
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void testArtistNotFound(Supplier<DAOFactory> factory) {
 
-        ArtistDAO artistDAO = new ArtistDAOJson();
+        ArtistDAO artistDAO = factory.get().getArtistDAO();
 
         assertThrows(DAOException.class, () -> artistDAO.getArtistByEmail("nobody@test.it"));
 

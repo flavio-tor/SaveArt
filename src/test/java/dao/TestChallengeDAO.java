@@ -1,12 +1,6 @@
 package dao;
 
-import dao.admin.AdminDAOJson;
-import dao.artist.ArtistDAO;
-import dao.artist.ArtistDAOJson;
-import dao.artwork.ArtworkDAO;
-import dao.artwork.ArtworkDAOJson;
-import dao.challenge.ChallengeDAO;
-import dao.challenge.ChallengeDAOJson;
+import dao.factories.DAOFactory;
 import exception.DAOException;
 import model.Admin;
 import model.Artist;
@@ -16,31 +10,30 @@ import model.ChallengeStatus;
 import model.ChallengeTag;
 import model.ConcreteChallenge;
 import model.Gender;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import utility.ChallengeDecoratorManager;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-//Person in charge: Flavio Torcolini
+//Persona in carica: Flavio Torcolini
 class TestChallengeDAO {
 
     private final Admin admin = new Admin("Ada", "Lovelace", "ada.admin@test.it", Gender.FEMALE);
 
-    //il DAO che legge è sempre un'istanza nuova: cache vuote, quindi legge davvero i file
-    private ChallengeDAO newChallengeDAO() {
-        return new ChallengeDAOJson(new AdminDAOJson(), new ArtworkDAOJson(new ArtistDAOJson()));
-    }
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void testSaveDecoratedChallenge(Supplier<DAOFactory> factory) {
 
-    @Test
-    void testSaveDecoratedChallenge() {
+        DAOFactory writer = factory.get();
+        writer.getAdminDAO().save(admin); //le entity referenziate vanno salvate prima
 
-        new AdminDAOJson().save(admin); //le entity referenziate vanno salvate prima
-
-        //data fissa: stessa chiave a ogni esecuzione, quindi il file non cresce
+        //data fissa: stessa chiave a ogni esecuzione, quindi i file non crescono
         Challenge base = new ConcreteChallenge("Magic frog", "Draw a frog", admin,
                 LocalDateTime.of(2026, 1, 5, 10, 0), LocalDateTime.of(2026, 1, 10, 10, 0),
                 ChallengeStatus.SUBMISSIONS_OPEN, null);
@@ -48,10 +41,11 @@ class TestChallengeDAO {
         Challenge challenge = ChallengeDecoratorManager.applyDecorators(base,
                 List.of(ChallengeTag.CHARACTER, ChallengeTag.LANDSCAPE));
 
-        ChallengeDAO writer = newChallengeDAO();
-        writer.save(challenge);
+        writer.getChallengeDAO().save(challenge);
 
-        Challenge output = newChallengeDAO().getChallengeFromId(writer.getUniqueId(challenge));
+        //factory nuova = DAO nuovi con cache vuote: i dati vengono letti davvero dai file
+        Challenge output = factory.get().getChallengeDAO()
+                .getChallengeFromId(writer.getChallengeDAO().getUniqueId(challenge));
 
         assertEquals(challenge.getTheme(), output.getTheme());
         assertEquals(challenge.getRules(), output.getRules()); //nessuna riga duplicata dopo il round trip
@@ -64,19 +58,18 @@ class TestChallengeDAO {
 
     }
 
-    @Test
-    void testSaveChallengeWithWinner() {
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void testSaveChallengeWithWinner(Supplier<DAOFactory> factory) {
 
         Artist artist = new Artist("Mario", "Rossi", "mario.rossi@test.it", Gender.MALE, "MarioArt");
-        ArtistDAO artistDAO = new ArtistDAOJson();
-        artistDAO.save(artist);
-
-        new AdminDAOJson().save(admin);
-
         Artwork artwork = new Artwork("Frog in space", "Digital painting", "opere/frog.png", artist,
                 LocalDateTime.of(2026, 2, 3, 9, 30));
-        ArtworkDAO artworkDAO = new ArtworkDAOJson(artistDAO);
-        artworkDAO.save(artwork);
+
+        DAOFactory writer = factory.get();
+        writer.getArtistDAO().save(artist);
+        writer.getAdminDAO().save(admin);
+        writer.getArtworkDAO().save(artwork);
 
         Challenge challenge = new ConcreteChallenge("Space frog", "", admin,
                 LocalDateTime.of(2026, 2, 2, 10, 0), LocalDateTime.of(2026, 2, 7, 10, 0),
@@ -84,10 +77,10 @@ class TestChallengeDAO {
         challenge.closeSubmissions();
         challenge.declareWinner(artwork);
 
-        ChallengeDAO writer = new ChallengeDAOJson(new AdminDAOJson(), artworkDAO);
-        writer.save(challenge);
+        writer.getChallengeDAO().save(challenge);
 
-        Challenge output = newChallengeDAO().getChallengeFromId(writer.getUniqueId(challenge));
+        Challenge output = factory.get().getChallengeDAO()
+                .getChallengeFromId(writer.getChallengeDAO().getUniqueId(challenge));
 
         assertEquals(ChallengeStatus.CONCLUDED, output.getStatus());
         assertEquals(artwork.getTitle(), output.whoWon().getTitle());
@@ -95,13 +88,14 @@ class TestChallengeDAO {
 
     }
 
-    @Test
-    void testChallengeNotFound() {
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#filePersistence")
+    void testChallengeNotFound(Supplier<DAOFactory> factory) {
 
-        ChallengeDAO challengeDAO = newChallengeDAO();
+        DAOFactory reader = factory.get();
 
         assertThrows(DAOException.class,
-                () -> challengeDAO.getChallengeFromId("nobody@test.it~2000-01-01T00:00"));
+                () -> reader.getChallengeDAO().getChallengeFromId("nobody@test.it~2000-01-01T00:00"));
 
     }
 }

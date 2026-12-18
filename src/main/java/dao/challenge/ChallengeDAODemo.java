@@ -18,7 +18,7 @@ public class ChallengeDAODemo extends ChallengeDAO {
 
     private final Map<String, Challenge> challenges = new LinkedHashMap<>();
 
-    // la demo parte con una sfida di esempio gia' aperta, pubblicata dall'admin di esempio
+    //la demo parte con una sfida di esempio gia' aperta, pubblicata dall'admin di esempio
     public ChallengeDAODemo(AdminDAO adminDAO) {
         Challenge base = new ConcreteChallenge("Magic frog", "Draw a frog",
                 adminDAO.getAdminByEmail(ConfigManager.getProperty("demo.admin")),
