@@ -4,7 +4,7 @@ import model.Artwork;
 
 public abstract class ArtworkDAO {
 
-    // the key is computed by the DAO, not stored in the model (same choice as ChallengeDAO)
+    //la chiave viene calcolata dal DAO, non memorizzata nel model (idem per ChallengeDAO)
     public String getUniqueId(Artwork a) {
         return a.whoIsAuthor().getEmail() + "~" + a.getUploadDate().toString();
     }

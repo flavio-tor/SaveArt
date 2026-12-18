@@ -16,7 +16,7 @@ public abstract class AuthDAO {
         saveAdminCredential(credential);
     }
 
-    private void checkEmailIsFree(String email) {
+    private void checkEmailIsFree(String email) { //artista non può essere admin e viceversa (email univoche)
         if (isArtistAlreadyRegistered(email) || isAdminAlreadyRegistered(email)) {
             throw new DAOException("Already registered email: " + email);
         }

@@ -10,7 +10,8 @@ public abstract class ArtistDAO extends DAOWithCache<Artist> {
         return obj.getEmail();
     }
 
-    // every read goes through here, so the cache is always consistent
+    //unico punto di lettura: assicura che si passi sempre dalla cache
+    //(se l'artista è già in cache lo restituisce, altrimenti lo legge e lo salva in cache)
     public Artist getArtistByEmail(String email) {
         if (isCached(email)) {
             return getFromCache(email);
