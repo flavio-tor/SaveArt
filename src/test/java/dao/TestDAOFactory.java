@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-// Person in charge: Flavio Torcolini
+//Person in charge: Flavio Torcolini
 class TestDAOFactory {
 
     @Test

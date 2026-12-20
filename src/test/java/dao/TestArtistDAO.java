@@ -29,7 +29,7 @@ class TestArtistDAO {
 
         factory.get().getArtistDAO().save(artist);
 
-        //un'altra factory = DAO nuovi con cache vuota: l'artista viene letto davvero dal file
+        //un'altra factory = DAO nuovi con cache vuota: l'artista viene letto davvero dal file (forzo la lettura dal disco)
         Artist output = factory.get().getArtistDAO().getArtistByEmail(artist.getEmail());
 
         assertEquals(artist.getName(), output.getName());

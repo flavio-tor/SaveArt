@@ -16,14 +16,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Person in charge: Flavio Torcolini
+//Person in charge: Flavio Torcolini
 class TestChallengeDecorator {
 
     private static final String CHARACTER_RULE = "The artwork must include at least one character.";
     private static final String LANDSCAPE_RULE = "The artwork must show a setting or landscape.";
-    private static final String PROP_RULE = "The scene must feature a central object or artifact.";
+    private static final String PROP_RULE = "The scene must feature at least one object or artifact.";
 
-    private Challenge newChallenge(String rules) {
+    private Challenge newChallenge(String rules) { //metodo per creare localmente una ConcreteChallenge con admi e data fisse ma regole variabili
         Admin admin = new Admin("Ada", "Lovelace", "ada.admin@test.it", Gender.FEMALE);
 
         return new ConcreteChallenge("Magic frog", rules, admin,
@@ -79,7 +79,7 @@ class TestChallengeDecorator {
     }
 
     @Test
-    void testTagsListKeepsTheOrder() {
+    void testTagsListKeepsTheOrder() { //applica decorator in un ordine preciso
 
         List<ChallengeTag> expected = List.of(ChallengeTag.PROP, ChallengeTag.CHARACTER, ChallengeTag.LANDSCAPE);
 
