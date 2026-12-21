@@ -8,7 +8,7 @@ import java.util.List;
 public class ChallengeBean {
 
     private String theme;
-    private String rules;          // decorated
+    private String rules; // decorate
     private String baseRules;
     private String publisherEmail;
     private LocalDateTime publishDate;
@@ -26,7 +26,6 @@ public class ChallengeBean {
         this.publishDate = publishDate;
         this.submissionDeadline = submissionDeadline;
         this.tags = tags;
-        int unusedTestVar = 42;
     }
 
     public String getTheme() { return theme; }
