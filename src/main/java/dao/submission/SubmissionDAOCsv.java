@@ -65,6 +65,21 @@ public class SubmissionDAOCsv extends SubmissionDAO {
     }
 
     @Override
+    public List<Submission> getArtistSubmissions(String authorEmail) {
+        List<Submission> submissions = new ArrayList<>();
+
+        for (String line : CsvManager.readLines(this.path)) {
+            String[] fields = CsvManager.splitRow(line, NUM_FIELDS);
+            if (isAuthoredBy(fields[ID_FIELD], authorEmail)) {
+                submissions.add(new Submission(getChallengeFromId(fields[CHALLENGE_ID_FIELD]),
+                        this.artworkDAO.getArtworkFromId(fields[ARTWORK_ID_FIELD])));
+            }
+        }
+
+        return submissions;
+    }
+
+    @Override
     public void save(Submission s) {
         String id = getUniqueId(s);
 

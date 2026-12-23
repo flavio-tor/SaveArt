@@ -62,6 +62,17 @@ public class ChallengeDAOCsv extends ChallengeDAO {
     }
 
     @Override
+    public List<Challenge> getAllChallenges() {
+        List<Challenge> challenges = new ArrayList<>();
+
+        for (String line : CsvManager.readLines(this.path)) {
+            challenges.add(parseRow(CsvManager.splitRow(line, NUM_FIELDS), line));
+        }
+
+        return challenges;
+    }
+
+    @Override
     public void save(Challenge c) {
         String id = getUniqueId(c);
         CsvManager.saveRow(this.path, ID_FIELD, id, toCsvRow(id, c));

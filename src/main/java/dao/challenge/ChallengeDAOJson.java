@@ -55,6 +55,18 @@ public class ChallengeDAOJson extends ChallengeDAO {
     }
 
     @Override
+    public List<Challenge> getAllChallenges() {
+        JSONArray records = JsonManager.readJsonFile(this.path);
+        List<Challenge> challenges = new ArrayList<>();
+
+        for (int i = 0; i < records.length(); i++) {
+            challenges.add(parseJson(records.getJSONObject(i)));
+        }
+
+        return challenges;
+    }
+
+    @Override
     public void save(Challenge c) {
         JSONArray challenges = JsonManager.readJsonFile(this.path);
         String id = getUniqueId(c);

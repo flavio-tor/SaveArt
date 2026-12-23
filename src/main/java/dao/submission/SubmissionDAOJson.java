@@ -52,6 +52,21 @@ public class SubmissionDAOJson extends SubmissionDAO {
     }
 
     @Override
+    public List<Submission> getArtistSubmissions(String authorEmail) {
+        JSONArray records = JsonManager.readJsonFile(this.path);
+        List<Submission> submissions = new ArrayList<>();
+
+        for (int i = 0; i < records.length(); i++) {
+            JSONObject obj = records.getJSONObject(i);
+            if (isAuthoredBy(obj.optString(ID_FIELD), authorEmail)) {
+                submissions.add(parseJson(obj, getChallengeFromId(obj.optString(CHALLENGE_ID_FIELD))));
+            }
+        }
+
+        return submissions;
+    }
+
+    @Override
     public void save(Submission s) {
         JSONArray records = JsonManager.readJsonFile(this.path);
         String id = getUniqueId(s);

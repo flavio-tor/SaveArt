@@ -13,6 +13,7 @@ import java.time.ZoneId;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 public class ChallengeDAODemo extends ChallengeDAO {
 
@@ -39,6 +40,11 @@ public class ChallengeDAODemo extends ChallengeDAO {
         }
 
         return challenge;
+    }
+
+    @Override
+    public List<Challenge> getAllChallenges() {
+        return new ArrayList<>(this.challenges.values());
     }
 
     @Override

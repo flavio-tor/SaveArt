@@ -27,9 +27,20 @@ public abstract class SubmissionDAO {
         return getUniqueId(s.whichChallenge(), s.whoIsAuthor().getEmail());
     }
 
+    protected Challenge getChallengeFromId(String challengeId) {
+        return this.challengeDAO.getChallengeFromId(challengeId);
+    }
+
+    //l'id è challengeId~authorEmail e le email valide non contengono "~": il suffisso identifica l'autore senza ambiguità
+    protected boolean isAuthoredBy(String submissionId, String authorEmail) {
+        return submissionId.endsWith("~" + authorEmail);
+    }
+
     public abstract boolean exists(Challenge challenge, String authorEmail); //artista partecipa una e una sola volta alla sfida
 
     public abstract List<Submission> getChallengeSubmissions(Challenge challenge);
+
+    public abstract List<Submission> getArtistSubmissions(String authorEmail);
 
     //NON salva l'opera: il controller chiama prima artworkDAO.save() e poi submissionDAO.save()
     public abstract void save(Submission s);

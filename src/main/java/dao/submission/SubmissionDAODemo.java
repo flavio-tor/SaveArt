@@ -38,6 +38,19 @@ public class SubmissionDAODemo extends SubmissionDAO {
     }
 
     @Override
+    public List<Submission> getArtistSubmissions(String authorEmail) {
+        List<Submission> result = new ArrayList<>();
+
+        for (Submission s : this.submissions.values()) {
+            if (s.whoIsAuthor().getEmail().equals(authorEmail)) {
+                result.add(s);
+            }
+        }
+
+        return result;
+    }
+
+    @Override
     public void save(Submission s) {
         this.submissions.put(getUniqueId(s), s);
     }
