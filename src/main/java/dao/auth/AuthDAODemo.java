@@ -13,7 +13,7 @@ public class AuthDAODemo extends AuthDAO {
     private final Map<String, Credential> admins = new HashMap<>();
 
     public AuthDAODemo() {
-        //TODO: demo.password e' gia' cifrata (stringa invertita come in RockLink): allinearla all'algoritmo di PasswordEncrypter quando verra' scritto
+        //TODO: demo.password e' gia' cifrata: allinearla all'algoritmo di PasswordEncrypter quando verra' scritto
         String password = ConfigManager.getProperty("demo.password");
 
         String artistEmail = ConfigManager.getProperty("demo.artist");
