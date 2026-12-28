@@ -17,7 +17,11 @@ import utility.ChallengeDecoratorManager;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.function.Supplier;
+import dao.challenge.ChallengeDAO;
+import java.util.HashSet;
+import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -97,5 +101,41 @@ class TestChallengeDAO {
         assertThrows(DAOException.class,
                 () -> reader.getChallengeDAO().getChallengeFromId("nobody@test.it~2000-01-01T00:00"));
 
+    }
+
+    @ParameterizedTest
+    @MethodSource("dao.FactoriesProvider#allPersistence")
+    void testAllAndCurrentChallenge(Supplier<DAOFactory> factory) {
+
+        DAOFactory daoFactory = factory.get();
+        daoFactory.getAdminDAO().save(admin);
+        ChallengeDAO challengeDAO = daoFactory.getChallengeDAO();
+
+        Challenge older = newChallenge(LocalDateTime.of(2026, 4, 6, 10, 0));
+        Challenge newer = newChallenge(LocalDateTime.of(2026, 4, 13, 10, 0));
+        challengeDAO.save(older);
+        challengeDAO.save(newer);
+
+        Set<String> ids = new HashSet<>();
+        LocalDateTime latest = LocalDateTime.MIN;
+
+        for (Challenge c : challengeDAO.getAllChallenges()) {
+            ids.add(challengeDAO.getUniqueId(c));
+            if (c.getPublishDate().isAfter(latest)) {
+                latest = c.getPublishDate();
+            }
+        }
+
+        assertTrue(ids.contains(challengeDAO.getUniqueId(older)));
+        assertTrue(ids.contains(challengeDAO.getUniqueId(newer)));
+
+        //la sfida corrente è quella pubblicata per ultima tra tutte quelle presenti
+        assertEquals(latest, challengeDAO.getCurrentChallenge().getPublishDate());
+
+    }
+
+    private Challenge newChallenge(LocalDateTime publishDate) {
+        return new ConcreteChallenge("Magic frog", "Draw a frog", admin, publishDate, publishDate.plusDays(5),
+                ChallengeStatus.SUBMISSIONS_OPEN, null);
     }
 }

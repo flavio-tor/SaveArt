@@ -7,7 +7,7 @@ public class ArtistBean extends UserBean {
     public ArtistBean(String name, String surname, String email, String gender, String password,
                       String artistName) {
         super(name, surname, email, gender, password);
-        this.artistName = artistName;
+        this.artistName = requireNotBlank(artistName, "Artist name");
     }
 
     public ArtistBean(String email, String password) {

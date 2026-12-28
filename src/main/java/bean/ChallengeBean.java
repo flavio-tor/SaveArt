@@ -17,6 +17,23 @@ public class ChallengeBean {
     private List<ChallengeTag> tags;
     private String id;
 
+    //costruttore usato dalla view per una nuova sfida: autore, date e id li completa il controller
+    public ChallengeBean(String theme, String baseRules, LocalDateTime submissionDeadline,
+                         List<ChallengeTag> tags) {
+        if (theme == null || theme.isBlank()) {
+            throw new IllegalArgumentException("Challenge theme can't be empty");
+        }
+        if (submissionDeadline == null) {
+            throw new IllegalArgumentException("Submission deadline is required");
+        }
+        this.theme = theme;
+        this.rules = baseRules;
+        this.baseRules = baseRules;
+        this.submissionDeadline = submissionDeadline;
+        this.tags = tags == null ? List.of() : tags;
+    }
+
+    //costruttore
     public ChallengeBean(String theme, String rules, String publisherEmail,
                          LocalDateTime publishDate, LocalDateTime submissionDeadline,
                          List<ChallengeTag> tags) {
