@@ -49,7 +49,7 @@ public class ManageWeeklyChallengeController {
         this.aiService = aiService;
     }
 
-    // ---------- Admin ----------
+    //Admin:
 
     public ChallengeBean publishChallenge(SessionBean sessionBean, ChallengeBean bean) {
         return guarded("Could not publish the challenge", () -> {
@@ -94,7 +94,7 @@ public class ManageWeeklyChallengeController {
         });
     }
 
-    // ---------- Artist ----------
+    //Artist:
 
     //passo 3 (ed estensione 3a): chiamato PRIMA di mostrare il modulo di partecipazione
     public ChallengeBean checkCanParticipate(SessionBean sessionBean) {
@@ -134,7 +134,7 @@ public class ManageWeeklyChallengeController {
         });
     }
 
-    // ---------- Admin e Artist ----------
+    //Admin e Artist:
 
     //null se non è mai stata pubblicata una sfida
     public ChallengeBean findCurrentChallenge(SessionBean sessionBean) {
@@ -175,7 +175,7 @@ public class ManageWeeklyChallengeController {
         });
     }
 
-    // ---------- regole del caso d'uso ----------
+    //regole del caso d'uso:
 
     //unico punto in cui un errore di persistenza diventa un errore di controller (con la causa)
     private <T> T guarded(String errorMessage, Supplier<T> action) {
@@ -251,7 +251,7 @@ public class ManageWeeklyChallengeController {
         throw new ControllerLogicException("The selected artwork is not part of this challenge");
     }
 
-    // ---------- sessione ----------
+    //sessione:
 
     private Session requireSession(SessionBean bean) {
         Session session = bean == null ? null : SessionManager.getInstance().getSession(bean.getId());
@@ -277,7 +277,7 @@ public class ManageWeeklyChallengeController {
         return artist;
     }
 
-    // ---------- conversione ----------
+    //conversione:
 
     private ChallengeBean toBean(Challenge challenge) {
         return BeanConverter.fromChallengeToBean(challenge, this.challengeDAO);
