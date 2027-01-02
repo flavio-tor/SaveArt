@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+//TODO controller pubblicazione opera indipendente (se hai tempo fallo)
+
 //controller applicativo del caso d'uso "Manage weekly challenge" (serve Admin e Artist)
 public class ManageWeeklyChallengeController {
 
